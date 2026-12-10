@@ -1,5 +1,5 @@
-const C='patio-vibra-730121b019',A=["./", "app.webmanifest", "icones/192.png", "icones/180.png", "fontes/barlow-condensed-latin-600-normal.woff2", "fontes/barlow-condensed-latin-700-normal.woff2", "fontes/barlow-latin-400-normal.woff2", "fontes/barlow-latin-500-normal.woff2", "fontes/barlow-latin-600-normal.woff2"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+const C='patio-vibra-d3ec9b8771',A=["./", "app.webmanifest", "icone-192.png", "icone-180.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>c.add(new Request(u,{cache:'reload'})).catch(x=>{if(u==='./')throw x})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('patio-vibra-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())
   .then(()=>{caches.open(C).then(c=>c.add('leitor.js')).catch(()=>{})})));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
